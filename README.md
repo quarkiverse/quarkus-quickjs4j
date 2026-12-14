@@ -14,8 +14,8 @@ A Quarkus extension that integrates [quickjs4j](https://github.com/roastedroot/q
 
 ## Requirements
 
-- Java 17+
-- Quarkus 3.20.1+
+- Java 21+
+- Quarkus 4.0+
 - Maven 3.6.3+
 
 ## Installation
@@ -81,7 +81,7 @@ public interface Calculator {
 
 The `@ScriptImplementation` annotation is optional and should be used only if you have
 the JavaScript implementation of the interface available at build time or at a well known
-location at runtime. If you are loading the JavaScript from some other dynamic location, 
+location at runtime. If you are loading the JavaScript from some other dynamic location,
 do not include this annotation and instead using the factory pattern.
 
 **Note:** you will be able to directly inject the interface in your CDI service beans
@@ -125,15 +125,15 @@ import jakarta.inject.Inject;
 
 @ApplicationScoped
 public class MathService {
-    
+
     @Inject
     Calculator calculator;
-    
+
     public int performCalculation() {
         int sum = calculator.add(5, 3);        // Returns 8
         int product = calculator.multiply(4, 7); // Returns 28
         double quotient = calculator.divide(10.0, 2.0); // Returns 5.0
-        
+
         return sum + product + (int) quotient;
     }
 }
@@ -215,7 +215,7 @@ public class MathService {
 
         // Use the factory to create a new Calculator instance
         Calculator calculator = calculatorFactory.create(scriptContent, context);
-        
+
         // Use the calculator...
         int result = calculator.add(10, 20);
     }
@@ -242,7 +242,7 @@ The extension supports multiple ways to load JavaScript files:
    ```
 
 **Note:** In all cases the script referenced in the `@ScriptImplementation` interface
-must be available at runtime (on the classpath or on the file system).  If the 
+must be available at runtime (on the classpath or on the file system).  If the
 script is available at build time, it should be packaged with the application.
 
 ## Error Handling
